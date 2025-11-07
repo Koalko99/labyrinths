@@ -4,10 +4,10 @@ import academy.maze.Generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Point;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 
 public class DFS implements Generator {
 
@@ -34,15 +34,10 @@ public class DFS implements Generator {
 
         width = 2 * width + 1;
 
-        CellType[][] cells = new CellType[height][width];
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                cells[i][j] = CellType.WALL;
-            }
-        }
+        CellType[][] cells = GenerateUtil.initializeCells(height, width);
 
         boolean[][] visited = new boolean[(height - 1) / 2][(width - 1) / 2];
-        Stack<Point> stack = new Stack<>();
+        ArrayDeque<Point> stack = new ArrayDeque<>();
 
         int startR = random.nextInt(visited.length);
         int startC = random.nextInt(visited[0].length);
@@ -71,7 +66,13 @@ public class DFS implements Generator {
                 int r2 = 2 * next.x() + 1;
                 int c2 = 2 * next.y() + 1;
 
-                cells[(r1 + r2) / 2][(c1 + c2) / 2] = CellType.PATH;
+                int avgR = (r1 + r2) >>> 1;
+                int avgC = (c1 + c2) >>> 1;
+
+                avgR %= cells.length;
+                avgC %= cells[0].length;
+
+                cells[avgR][avgC] = CellType.PATH;
                 cells[r2][c2] = CellType.PATH;
                 visited[next.x()][next.y()] = true;
                 stack.push(next);
@@ -85,17 +86,13 @@ public class DFS implements Generator {
                 if (cells[r][c] != CellType.WALL) {
                     continue;
                 }
-                if (r % 2 == 0 && c % 2 == 1) {
-                    if (cells[r - 1][c] == CellType.PATH
-                            && cells[r + 1][c] == CellType.PATH
-                            && random.nextDouble() < LOOP_PROBABILITY) {
-                        cells[r][c] = CellType.PATH;
-                    }
-                }
-                if (r % 2 == 1 && c % 2 == 0) {
-                    if (cells[r][c - 1] == CellType.PATH
-                            && cells[r][c + 1] == CellType.PATH
-                            && random.nextDouble() < LOOP_PROBABILITY) {
+
+                if ((r % 2 == 0 && c % 2 != 0) || (r % 2 != 0 && c % 2 == 0)) {
+                    boolean isAdjacentPath = (r % 2 == 0 && c % 2 != 0)
+                            ? (cells[r - 1][c] == CellType.PATH && cells[r + 1][c] == CellType.PATH)
+                            : (cells[r][c - 1] == CellType.PATH && cells[r][c + 1] == CellType.PATH);
+
+                    if (isAdjacentPath && random.nextDouble() < LOOP_PROBABILITY) {
                         cells[r][c] = CellType.PATH;
                     }
                 }
@@ -103,28 +100,9 @@ public class DFS implements Generator {
         }
 
         if (generateManhattanPath) {
-            ArrayList<Point> freeChanks = new ArrayList<>();
-            for (int i = 0; i < cells.length; i++) {
-                for (int j = 0; j < cells[i].length; j++) {
-                    if (cells[i][j] == CellType.PATH) {
-                        freeChanks.add(new Point(i, j));
-                    }
-                }
-            }
-
-            for (Point p : freeChanks) {
-                double rand = random.nextDouble();
-                if (rand < 0.05) {
-                    cells[p.x()][p.y()] = CellType.COIN;
-                } else if (rand < 0.15) {
-                    cells[p.x()][p.y()] = CellType.SAND;
-                } else if (rand < 0.2) {
-                    cells[p.x()][p.y()] = CellType.GPATH;
-                } else if (rand < 0.25) {
-                    cells[p.x()][p.y()] = CellType.MUD;
-                }
-            }
+            GenerateUtil.generateManhattanElements(cells);
         }
+
         return new Maze(cells);
     }
 }

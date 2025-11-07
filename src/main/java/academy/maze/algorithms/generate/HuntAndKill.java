@@ -3,12 +3,13 @@ package academy.maze.algorithms.generate;
 import academy.maze.Generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
-import academy.maze.dto.Point;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class HuntAndKill implements Generator {
 
     private boolean generateManhattanPath = false;
+    private Random RANDOM = new Random(System.currentTimeMillis());
 
     public HuntAndKill() {}
 
@@ -18,8 +19,6 @@ public class HuntAndKill implements Generator {
 
     @Override
     public Maze generate(int height, int width) {
-
-        java.util.Random RANDOM = new java.util.Random(System.currentTimeMillis());
 
         height = Math.max(height, 3);
         width = Math.max(width, 3);
@@ -58,7 +57,7 @@ public class HuntAndKill implements Generator {
 
         while (true) {
             while (true) {
-                java.util.List<int[]> neigh = new java.util.ArrayList<>();
+                ArrayList<int[]> neigh = new ArrayList<>();
                 for (int[] d : dirs) {
                     int nx = 2 * d[0] + x;
                     int ny = 2 * d[1] + y;
@@ -82,7 +81,7 @@ public class HuntAndKill implements Generator {
             for (int i = 1; i < height - 1 && !found; i++) {
                 for (int j = 1; j < width - 1; j++) {
                     if (!visited[i][j]) {
-                        java.util.List<int[]> vnb = new java.util.ArrayList<>();
+                        ArrayList<int[]> vnb = new ArrayList<>();
                         for (int[] d : dirs) {
                             int ni = i + d[0] * 2;
                             int nj = j + d[1] * 2;
@@ -109,27 +108,7 @@ public class HuntAndKill implements Generator {
                 break;
             }
             if (generateManhattanPath) {
-                ArrayList<Point> freeChanks = new ArrayList<>();
-                for (int i = 0; i < cells.length; i++) {
-                    for (int j = 0; j < cells[i].length; j++) {
-                        if (cells[i][j] == CellType.PATH) {
-                            freeChanks.add(new Point(i, j));
-                        }
-                    }
-                }
-
-                for (Point p : freeChanks) {
-                    double rand = RANDOM.nextDouble();
-                    if (rand < 0.05) {
-                        cells[p.x()][p.y()] = CellType.COIN;
-                    } else if (rand < 0.15) {
-                        cells[p.x()][p.y()] = CellType.SAND;
-                    } else if (rand < 0.2) {
-                        cells[p.x()][p.y()] = CellType.GPATH;
-                    } else if (rand < 0.25) {
-                        cells[p.x()][p.y()] = CellType.MUD;
-                    }
-                }
+                GenerateUtil.generateManhattanElements(cells);
             }
         }
         return new Maze(cells);

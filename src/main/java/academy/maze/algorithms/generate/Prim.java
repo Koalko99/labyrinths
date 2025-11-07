@@ -3,7 +3,6 @@ package academy.maze.algorithms.generate;
 import academy.maze.Generator;
 import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
-import academy.maze.dto.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -30,12 +29,8 @@ public class Prim implements Generator {
         }
         width = 2 * width + 1;
 
-        CellType[][] cells = new CellType[height][width];
-        for (int r = 0; r < height; r++) {
-            for (int c = 0; c < width; c++) {
-                cells[r][c] = CellType.WALL;
-            }
-        }
+        CellType[][] cells = GenerateUtil.initializeCells(height, width);
+
         int cellRows = Math.max(1, (height - 1) / 2);
         int cellCols = Math.max(1, (width - 1) / 2);
         int startR = 2 * random.nextInt(cellRows) + 1;
@@ -84,27 +79,7 @@ public class Prim implements Generator {
         }
 
         if (generateManhattanPath) {
-            ArrayList<Point> freeChanks = new ArrayList<>();
-            for (int i = 0; i < cells.length; i++) {
-                for (int j = 0; j < cells[i].length; j++) {
-                    if (cells[i][j] == CellType.PATH) {
-                        freeChanks.add(new Point(i, j));
-                    }
-                }
-            }
-
-            for (Point p : freeChanks) {
-                double rand = random.nextDouble();
-                if (rand < 0.05) {
-                    cells[p.x()][p.y()] = CellType.COIN;
-                } else if (rand < 0.15) {
-                    cells[p.x()][p.y()] = CellType.SAND;
-                } else if (rand < 0.2) {
-                    cells[p.x()][p.y()] = CellType.GPATH;
-                } else if (rand < 0.25) {
-                    cells[p.x()][p.y()] = CellType.MUD;
-                }
-            }
+            GenerateUtil.generateManhattanElements(cells);
         }
         return new Maze(cells);
     }

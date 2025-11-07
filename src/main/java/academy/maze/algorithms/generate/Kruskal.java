@@ -37,7 +37,6 @@ public class Kruskal implements Generator {
 
         int logicalRows = (gridRows - 1) / 2;
         int logicalCols = Math.max(3, width);
-        ;
 
         for (int cellRow = 0; cellRow < logicalRows; cellRow++) {
             for (int cellCol = 0; cellCol < logicalCols; cellCol++) {
@@ -49,7 +48,7 @@ public class Kruskal implements Generator {
             for (int cellCol = 0; cellCol < logicalCols; cellCol++) {
                 int cellIndex = cellRow * logicalCols + cellCol;
                 if (cellCol + 1 < logicalCols) {
-                    int neighborIndex = cellRow * logicalCols + (cellCol + 1);
+                    int neighborIndex = cellRow * logicalCols + cellCol + 1;
                     wallList.add(new int[] {cellIndex, neighborIndex, 2 * cellRow + 1, 2 * cellCol + 2});
                 }
                 if (cellRow + 1 < logicalRows) {

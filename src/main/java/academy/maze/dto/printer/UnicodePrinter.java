@@ -11,14 +11,14 @@ public class UnicodePrinter extends Printer {
 
     private final char[] boxChars = {' ', '┤', '┬', '┐', '├', '─', '┌', '┬', '┴', '┘', '│', '┤', '└', '┴', '├', '┼'};
 
-    private final char GOOD_PATH_SYMBOL = '░';
-    private final char COIN_SYMBOL = '$';
-    private final char SAND_SYMBOL = '▮';
-    private final char MUD_SYMBOL = '≈';
-    private final char PATH_SYMBOL = ' ';
-    private final char SOLVE_PATH_SYMBOL = '•';
-    private final char START = '⬤';
-    private final char END = '⨉';
+    private char GOOD_PATH_SYMBOL = '░';
+    private char COIN_SYMBOL = '$';
+    private char SAND_SYMBOL = '▮';
+    private char MUD_SYMBOL = '≈';
+    private char PATH_SYMBOL = ' ';
+    private char SOLVE_PATH_SYMBOL = '•';
+    private char START = '⬤';
+    private char END = '⨉';
 
     public UnicodePrinter(Maze m) {
         maze = m;
