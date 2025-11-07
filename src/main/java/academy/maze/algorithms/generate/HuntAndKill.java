@@ -22,9 +22,8 @@ public class HuntAndKill implements Generator {
 
         java.util.Random RANDOM = new java.util.Random(System.currentTimeMillis());
         
-        if (height < 3) {
-            height = 3;
-        }
+        height = Math.max(height, 3);
+        width = Math.max(width, 3);
 
         if (height % 2 == 0) {
             height++;

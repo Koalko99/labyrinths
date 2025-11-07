@@ -26,12 +26,10 @@ public class DFS implements Generator {
 
     @Override
     public Maze generate(int height, int width) {
-        if (width < 3) {
-            width = 3;
-        }
-        if (height < 3) {
-            height = 3;
-        }
+        
+        height = Math.max(height, 3);
+        width = Math.max(width, 3);
+
         if (height % 2 == 0) {
             height++;
         }
