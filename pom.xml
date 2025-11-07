@@ -333,7 +333,8 @@
                     <version>${spotless-maven-plugin.version}</version>
                     <configuration>
                         <excludeFiles>
-                            **/PROBLEM.md
+                            <excludeFile>**/PROBLEM.md</excludeFile>
+                            <excludeFile>**/*.xml</excludeFile>
                         </excludeFiles>
                         <java>
                             <palantirJavaFormat>
