@@ -1,18 +1,16 @@
 package academy.maze.algorithms.solve;
 
 import academy.maze.Solver;
+import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-import academy.maze.dto.CellType;
-
-import java.util.List;
-import java.util.Arrays;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.PriorityQueue;
-
 
 public class Dijkstra implements Solver {
 
@@ -20,13 +18,13 @@ public class Dijkstra implements Solver {
     public Path solve(Maze maze, Point start, Point end) {
         CellType[][] cells = maze.cells();
 
-        if (cells == null || cells.length == 0){
+        if (cells == null || cells.length == 0) {
             return null;
         }
         int rows = cells.length;
         int cols = cells[0].length;
 
-        if (!inBounds(start, rows, cols) || !inBounds(end, rows, cols)){
+        if (!inBounds(start, rows, cols) || !inBounds(end, rows, cols)) {
             return null;
         }
 
@@ -40,10 +38,10 @@ public class Dijkstra implements Solver {
         Arrays.fill(dist, Double.POSITIVE_INFINITY);
         Arrays.fill(prev, -1);
 
-        if (Double.isInfinite(cells[start.x()][start.y()].getPrice())){
+        if (Double.isInfinite(cells[start.x()][start.y()].getPrice())) {
             return null;
         }
-        if (Double.isInfinite(cells[end.x()][end.y()].getPrice())){
+        if (Double.isInfinite(cells[end.x()][end.y()].getPrice())) {
             return null;
         }
 
@@ -57,12 +55,12 @@ public class Dijkstra implements Solver {
 
         while (!pq.isEmpty()) {
             int u = pq.poll();
-            if (visited[u]){
+            if (visited[u]) {
                 continue;
             }
             visited[u] = true;
 
-            if (u == goalIdx){
+            if (u == goalIdx) {
                 break;
             }
             int ux = u / cols;
@@ -72,12 +70,12 @@ public class Dijkstra implements Solver {
                 int vx = ux + dx[k];
                 int vy = uy + dy[k];
 
-                if (!inBounds(new Point(vx, vy), rows, cols)){
+                if (!inBounds(new Point(vx, vy), rows, cols)) {
                     continue;
                 }
                 CellType type = cells[vx][vy];
                 double price = type.getPrice();
-                if (Double.isInfinite(price)){
+                if (Double.isInfinite(price)) {
                     continue;
                 }
                 int v = vx * cols + vy;

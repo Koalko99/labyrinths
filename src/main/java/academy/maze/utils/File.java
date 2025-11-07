@@ -11,7 +11,7 @@ public class File {
         try {
             Path path = Paths.get(filePath);
             Files.writeString(path, content);
-        } catch (IOException e){
+        } catch (IOException e) {
             System.out.println("Error to write content to file " + filePath);
         }
     }

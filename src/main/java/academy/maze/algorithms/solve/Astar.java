@@ -5,18 +5,17 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-
-import java.util.List;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Astar implements Solver {
 
     @Override
     public Path solve(Maze maze, Point start, Point end) {
-        
+
         List<Point> openList = new ArrayList<>();
         openList.add(start);
 
@@ -89,9 +88,11 @@ public class Astar implements Solver {
     }
 
     private boolean isValid(int x, int y, Maze maze) {
-        return x >= 0 && x < maze.cells().length &&
-               y >= 0 && y < maze.cells()[x].length &&
-               maze.cells()[x][y] != CellType.WALL;
+        return x >= 0
+                && x < maze.cells().length
+                && y >= 0
+                && y < maze.cells()[x].length
+                && maze.cells()[x][y] != CellType.WALL;
     }
 
     private double getCellCost(Point point, Maze maze) {

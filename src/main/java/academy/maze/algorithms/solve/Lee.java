@@ -1,16 +1,15 @@
 package academy.maze.algorithms.solve;
 
 import academy.maze.Solver;
+import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.Path;
 import academy.maze.dto.Point;
-import academy.maze.dto.CellType;
-
-import java.util.PriorityQueue;
-import java.util.Comparator;
-import java.util.Arrays;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.PriorityQueue;
 
 public class Lee implements Solver {
 
@@ -32,15 +31,15 @@ public class Lee implements Solver {
         if (startRow < 0 || startRow >= rows || startColumn < 0 || startColumn >= columns) {
             return new Path(new Point[0]);
         }
-        
+
         if (endRow < 0 || endRow >= rows || endColumn < 0 || endColumn >= columns) {
             return new Path(new Point[0]);
         }
-        
+
         if (cells[startRow][startColumn] == CellType.WALL) {
             return new Path(new Point[0]);
         }
-        
+
         if (cells[endRow][endColumn] == CellType.WALL) {
             return new Path(new Point[0]);
         }
@@ -77,15 +76,15 @@ public class Lee implements Solver {
             int currentRow = currentIndex / columns;
             int currentColumn = currentIndex % columns;
 
-            for (int direction=0; direction<4; direction++) {
+            for (int direction = 0; direction < 4; direction++) {
                 int neighborRow = currentRow + dRow[direction];
                 int neighborColumn = currentColumn + dCol[direction];
-                
+
                 if (neighborRow < 0 || neighborRow >= rows || neighborColumn < 0 || neighborColumn >= columns) {
                     continue;
                 }
                 CellType neighborType = cells[neighborRow][neighborColumn];
-                
+
                 if (neighborType == CellType.WALL) {
                     continue;
                 }
@@ -114,11 +113,10 @@ public class Lee implements Solver {
         }
 
         Point[] resultPoints = new Point[reversedPath.size()];
-        for (int i=0; i<reversedPath.size(); i++) {
-            resultPoints[i] = reversedPath.get(reversedPath.size()-i-1);
+        for (int i = 0; i < reversedPath.size(); i++) {
+            resultPoints[i] = reversedPath.get(reversedPath.size() - i - 1);
         }
 
         return new Path(resultPoints);
     }
-
 }
