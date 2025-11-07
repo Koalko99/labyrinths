@@ -1,7 +1,34 @@
-Usage: maze-app [-hV] [COMMAND]
-Maze generator and solver CLI application.
-  -h, --help      Show this help message and exit.
-  -V, --version   Print version information and exit.
-Commands:
-  generate  Generate a maze with specified algorithm and dimensions.
-  solve     Solve a maze with specified algorithm and points.
+Usage: Labyrinths [-ghuV] -a=<algorithm> [-e=<end>] [-f=<filePath>]
+                  [--height=<height>] [-o=<output>] [-s=<start>]
+                  [--width=<width>] <type>
+      <type>              Type of work, maze generation (generate) or maze
+                            solving (solve)
+  -a, --algorithm=<algorithm>
+                          Solve/generation algorithm
+
+                          Supported algorithms:
+                                Solve:
+                                        Astar
+                                        BFS
+                                        Dijikstra
+                                        Lee
+
+                                Generation:
+                                        DFS
+                                        Hunt-And-Kill
+                                        Prim
+                                        Kruskal
+
+  -e, --end=<end>         End point of the path in the labyrinth
+  -f, --file=<filePath>   A file containing the maze for which a solution will
+                            be sought
+  -g, --generate-manhattan-path
+                          Generates random surfaces in random places that
+                            improve or worsen passability
+  -h, --help              Show this help message and exit.
+      --height=<height>   Height of maze
+  -o, --output=<output>   The file in which the generated maze is written
+  -s, --start=<start>     Starting point of the path in the labyrinth
+  -u, --unicode           Enable UNICODE pseudographic
+  -V, --version           Print version information and exit.
+      --width=<width>     Width of maze
