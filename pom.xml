@@ -332,6 +332,9 @@
                     <artifactId>spotless-maven-plugin</artifactId>
                     <version>${spotless-maven-plugin.version}</version>
                     <configuration>
+                        <excludeFiles>
+                            **/PROBLEM.md
+                        </excludeFiles>
                         <java>
                             <palantirJavaFormat>
                                 <version>${palantir-java-format.version}</version>
@@ -355,12 +358,6 @@
                                 <sortExecutions>false</sortExecutions>
                             </sortPom>
                         </pom>
-                        <markdown>
-                            <includes>
-                                <include>*.md</include>
-                            </includes>
-                            <flexmark/>
-                        </markdown>
                     </configuration>
                 </plugin>
                 <plugin>
