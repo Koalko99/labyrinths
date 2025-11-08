@@ -23,14 +23,13 @@ public class Kruskal implements Generator {
     public Maze generate(int height, int width) {
         int gridRows = Math.max(3, height);
         int gridColumns = Math.max(3, width);
-        
+
         if (gridRows % 2 == 0) {
             gridRows++;
         }
         if (gridColumns % 2 == 0) {
             gridColumns++;
         }
-
 
         CellType[][] cells = GenerateUtil.initializeCells(gridRows, gridColumns);
 

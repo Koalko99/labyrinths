@@ -27,7 +27,7 @@ public class Prim implements Generator {
         if (height % 2 == 0) {
             height++;
         }
-        
+
         if (width % 2 == 0) {
             width++;
         }

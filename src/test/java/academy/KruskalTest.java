@@ -70,7 +70,11 @@ public class KruskalTest {
 
         for (CellType[] row : cells) {
             for (CellType cell : row) {
-                any = any || cell.equals(CellType.COIN) || cell.equals(CellType.GPATH) || cell.equals(CellType.SAND) || cell.equals(CellType.MUD);
+                any = any
+                        || cell.equals(CellType.COIN)
+                        || cell.equals(CellType.GPATH)
+                        || cell.equals(CellType.SAND)
+                        || cell.equals(CellType.MUD);
             }
         }
 
