@@ -7,17 +7,17 @@ Usage: Labyrinths [-ghuV] -a=<algorithm> [-e=<end>] [-f=<filePath>]
                           Solve/generation algorithm
 
                           Supported algorithms:
-                                Solve:
-                                        * Astar
-                                        * BFS
-                                        * Dijikstra
-                                        * Lee
+                             Solve:
+                                     * Astar
+                                     * BFS
+                                     * Dijikstra
+                                     * Lee
 
-                                Generation:
-                                        * DFS
-                                        * Hunt-And-Kill
-                                        * Prim
-                                        * Kruskal
+                             Generation:
+                                     * DFS
+                                     * Hunt-And-Kill
+                                     * Prim
+                                     * Kruskal
 
   -e, --end=<end>         End point of the path in the labyrinth
   -f, --file=<filePath>   A file containing the maze for which a solution will
