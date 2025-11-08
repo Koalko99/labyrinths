@@ -4,7 +4,7 @@ import academy.maze.dto.CellType;
 import academy.maze.dto.Maze;
 import academy.maze.dto.printer.Picture;
 
-public class ANSIIParser extends Parser {
+public class ASCIIParser extends Parser {
 
     @Override
     public Maze parse(String str) {

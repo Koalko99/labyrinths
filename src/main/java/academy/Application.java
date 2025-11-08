@@ -16,7 +16,7 @@ import academy.maze.dto.Point;
 import academy.maze.dto.printer.ASCIIPrinter;
 import academy.maze.dto.printer.Printer;
 import academy.maze.dto.printer.UnicodePrinter;
-import academy.maze.utils.ANSIIParser;
+import academy.maze.utils.ASCIIParser;
 import academy.maze.utils.File;
 import academy.maze.utils.Parser;
 import academy.maze.utils.PointConverter;
@@ -163,7 +163,7 @@ public class Application implements Runnable {
 
             if (!filePath.isEmpty()) {
                 String stringPicture = File.readFile(filePath);
-                Parser parser = new ANSIIParser();
+                Parser parser = new ASCIIParser();
                 if (!parser.canParse(stringPicture)) {
                     parser = new UnicodeParser();
                     if (!parser.canParse(stringPicture)) {
