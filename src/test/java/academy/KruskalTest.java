@@ -66,14 +66,15 @@ public class KruskalTest {
         Maze maze = generator.generate(100, 100);
         CellType[][] cells = maze.cells();
 
+        boolean any = false;
+
         for (CellType[] row : cells) {
             for (CellType cell : row) {
-                assertThat(cell.equals(CellType.COIN));
-                assertThat(cell.equals(CellType.GPATH));
-                assertThat(cell.equals(CellType.SAND));
-                assertThat(cell.equals(CellType.MUD));
+                any = any || cell.equals(CellType.COIN) || cell.equals(CellType.GPATH) || cell.equals(CellType.SAND) || cell.equals(CellType.MUD);
             }
         }
+
+        assertThat(any);
     }
 
     @Test
@@ -85,8 +86,8 @@ public class KruskalTest {
         ArrayList<CellType> arr1 = new ArrayList<>();
         ArrayList<CellType> arr2 = new ArrayList<>();
 
-        for (int i = 0; i < 10; i++) {
-            for (int j = 0; j < 10; j++) {
+        for (int i = 0; i < 11; i++) {
+            for (int j = 0; j < 11; j++) {
                 arr1.add(maze1.cells()[i][j]);
                 arr2.add(maze2.cells()[i][j]);
             }

@@ -22,27 +22,27 @@ public class Kruskal implements Generator {
     @Override
     public Maze generate(int height, int width) {
         int gridRows = Math.max(3, height);
+        int gridColumns = Math.max(3, width);
+        
         if (gridRows % 2 == 0) {
             gridRows++;
         }
-
-        int gridColumns = 2 * Math.max(3, width) + 1;
-
-        CellType[][] cells = new CellType[gridRows][gridColumns];
-        for (int row = 0; row < gridRows; row++) {
-            for (int col = 0; col < gridColumns; col++) {
-                cells[row][col] = CellType.WALL;
-            }
+        if (gridColumns % 2 == 0) {
+            gridColumns++;
         }
 
+
+        CellType[][] cells = GenerateUtil.initializeCells(gridRows, gridColumns);
+
         int logicalRows = (gridRows - 1) / 2;
-        int logicalCols = Math.max(3, width);
+        int logicalCols = (gridColumns - 1) / 2;
 
         for (int cellRow = 0; cellRow < logicalRows; cellRow++) {
             for (int cellCol = 0; cellCol < logicalCols; cellCol++) {
                 cells[2 * cellRow + 1][2 * cellCol + 1] = CellType.PATH;
             }
         }
+
         List<int[]> wallList = new ArrayList<>();
         for (int cellRow = 0; cellRow < logicalRows; cellRow++) {
             for (int cellCol = 0; cellCol < logicalCols; cellCol++) {
@@ -95,21 +95,7 @@ public class Kruskal implements Generator {
         }
 
         if (generateManhattanPath) {
-            for (int i = 0; i < gridRows; i++) {
-                for (int j = 0; j < gridColumns; j++) {
-                    if (cells[i][j] != CellType.PATH) continue;
-                    double r = RANDOM.nextDouble();
-                    if (r < 0.05) {
-                        cells[i][j] = CellType.COIN;
-                    } else if (r < 0.15) {
-                        cells[i][j] = CellType.SAND;
-                    } else if (r < 0.2) {
-                        cells[i][j] = CellType.GPATH;
-                    } else if (r < 0.25) {
-                        cells[i][j] = CellType.MUD;
-                    }
-                }
-            }
+            GenerateUtil.generateManhattanElements(cells);
         }
 
         return new Maze(cells);

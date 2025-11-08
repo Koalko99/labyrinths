@@ -85,8 +85,8 @@ public class HuntAndKillTest {
         ArrayList<CellType> arr1 = new ArrayList<>();
         ArrayList<CellType> arr2 = new ArrayList<>();
 
-        for (int i = 0; i < 10; i++) {
-            for (int j = 0; j < 10; j++) {
+        for (int i = 0; i < 11; i++) {
+            for (int j = 0; j < 11; j++) {
                 arr1.add(maze1.cells()[i][j]);
                 arr2.add(maze2.cells()[i][j]);
             }

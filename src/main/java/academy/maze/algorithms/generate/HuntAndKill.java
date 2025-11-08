@@ -27,15 +27,11 @@ public class HuntAndKill implements Generator {
             height++;
         }
 
-        width = 2 * width + 1;
-
-        CellType[][] cells = new CellType[height][width];
-
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                cells[i][j] = CellType.WALL;
-            }
+        if (width % 2 == 0) {
+            width++;
         }
+
+        CellType[][] cells = GenerateUtil.initializeCells(height, width);
 
         boolean[][] visited = new boolean[height][width];
 
