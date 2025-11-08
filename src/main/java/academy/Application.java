@@ -31,17 +31,8 @@ public class Application implements Runnable {
 
     @Option(
             names = {"-a", "--algorithm"},
-            description = "Solve/generation algorithm\n\n" + "Supported algorithms:\n"
-                    + "\tSolve:\n"
-                    + "\t\t* Astar\n"
-                    + "\t\t* BFS\n"
-                    + "\t\t* Dijikstra\n"
-                    + "\t\t* Lee\n\n"
-                    + "\tGeneration:\n"
-                    + "\t\t* DFS\n"
-                    + "\t\t* Hunt-And-Kill\n"
-                    + "\t\t* Prim\n"
-                    + "\t\t* Kruskal\n",
+            description =
+                    "Solve/generation algorithm\nSupported algorithms: Solve (Astar, BFS, Dijikstra, Lee) and Generation (DFS, Hunt-And-Kill, Prim, Kruskal)",
             required = true)
     private String algorithm;
 
